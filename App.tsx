@@ -28,7 +28,8 @@ export default function App() {
           </>
         ) : (
           <CameraView
-            style={StyleSheet.absoluteFill}
+            style={styles.preview}
+            facing="back"
             barcodeScannerSettings={{ barcodeTypes: ['ean8', 'ean13'] }}
             onBarcodeScanned={
               barcode === null ? ({ data }) => setBarcode(data) : undefined
@@ -56,10 +57,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   camera: {
-    flex: 1,
-    minHeight: 240,
+    height: 300,
     marginVertical: 20,
     overflow: 'hidden',
     backgroundColor: '#eee',
+  },
+  preview: {
+    flex: 1,
   },
 });
